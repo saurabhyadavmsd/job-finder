@@ -7,7 +7,7 @@ name: Job Agent
 # If one trigger is dropped, the next hour catches up. Skipped checks take a few seconds.
 on:
   schedule:
-    - cron: "41 8-22 * * *"   # every hour, about 9:41 AM – 11:41 PM Berlin time (UTC cron; covers summer and winter time)
+    - cron: "41 4-17 * * *"   # every hour, about 9:41 AM – 11:41 PM Berlin time (UTC cron; covers summer and winter time)
   workflow_dispatch:          # Run workflow button: always runs
 
 permissions:
@@ -43,9 +43,9 @@ jobs:
             elif [ $h -ge 10 ]; then echo 0
             fi
           }
-          TODAY=$(TZ=Europe/Berlin date +%F)
-          SLOT=$(slot_of "$(TZ=Europe/Berlin date +%H)")
-          echo "Berlin time now: $(TZ=Europe/Berlin date '+%F %H:%M')  slot: ${SLOT:-none}"
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          SLOT=$(slot_of "$(TZ=Asia/Kolkata date +%H)")
+          echo "Berlin time now: $(TZ=Asia/Kolkata date '+%F %H:%M')  slot: ${SLOT:-none}"
 
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "Manual run – running now"
